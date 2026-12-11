@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="es-UY">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Morea Creativa</title>
+    <link rel="icon" href="assets/favicon.png" type="image/png" />
+    <meta
+      name="description"
+      content="Creamos identidades visuales, sitios web y piezas digitales para marcas que quieren comunicar con claridad y personalidad."
+    />
+    <link rel="stylesheet" href="css/airo.css" />
+    <style>
+      @media (max-width: 1023px) {
+        #main-nav.is-open {
+          display: flex;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="min-h-screen bg-background flex flex-col">
+      <header class="sticky top-0 z-50 border-b border-border bg-background">
+        <div class="mx-auto flex h-[63px] max-w-[1200px] items-center justify-between gap-4 px-6 md:h-[71px] md:px-10">
+          <a href="#inicio" class="flex min-h-11 items-center">
+            <img width="200" height="48" alt="Morea Creativa" class="h-8 w-auto object-contain md:h-9" src="assets/logo.png" />
+          </a>
+          <button id="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Abrir menú" class="grid h-11 w-11 place-items-center lg:hidden">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="4" x2="20" y1="12" y2="12"></line>
+              <line x1="4" x2="20" y1="6" y2="6"></line>
+              <line x1="4" x2="20" y1="18" y2="18"></line>
+            </svg>
+          </button>
+          <nav id="main-nav" aria-label="Navegación principal" class="hidden fixed inset-x-0 bottom-0 top-16 flex-col gap-4 overflow-auto bg-background px-6 py-10 font-heading text-2xl md:top-[72px] lg:static lg:flex lg:flex-row lg:gap-7 lg:overflow-visible lg:p-0 lg:font-sans lg:text-sm">
+            <a href="#inicio" aria-current="location" class="flex min-h-11 items-center font-medium transition-colors duration-200 hover:underline text-primary underline underline-offset-4">Inicio</a>
+            <a href="#proyectos" class="flex min-h-11 items-center font-medium transition-colors duration-200 hover:underline">Proyectos</a>
+            <a href="#servicios" class="flex min-h-11 items-center font-medium transition-colors duration-200 hover:underline">Servicios</a>
+            <a href="eventos.html" class="flex min-h-11 items-center font-medium transition-colors duration-200 hover:underline">Eventos</a>
+            <a href="#contacto" class="flex min-h-11 items-center font-medium transition-colors duration-200 hover:underline">Contacto</a>
+          </nav>
+          <a href="#contacto" class="hidden min-h-11 items-center rounded-full bg-primary px-5 font-bold text-primary-foreground transition duration-200 hover:brightness-90 motion-safe:hover:-translate-y-0.5 active:translate-y-0 lg:inline-flex">Contame tu idea</a>
+        </div>
+      </header>
+
+      <main>
+        <section id="inicio" tabindex="-1" class="relative isolate flex min-h-[max(600px,88vh)] scroll-mt-16 items-end overflow-hidden text-white md:min-h-[max(600px,92vh)] md:scroll-mt-[72px]">
+          <div class="absolute inset-x-0 top-0 -bottom-12 -z-20">
+            <img width="1920" height="1080" class="h-full w-full object-cover object-[58%_center] md:object-center" alt="Diseñadora sosteniendo muestras de color" src="assets/hero.jpg" />
+          </div>
+          <div aria-hidden="true" class="absolute inset-0 -z-10 bg-gradient-to-t from-black/90 via-black/65 to-transparent md:hidden"></div>
+          <div aria-hidden="true" class="absolute inset-0 -z-10 hidden bg-gradient-to-r from-black/90 via-black/65 to-transparent md:block"></div>
+          <div class="mx-auto w-full max-w-[1200px] px-6 md:px-10 pb-12 pt-16 md:pb-20">
+            <div class="flex max-w-[600px] flex-col gap-5">
+              <p class="text-sm font-medium">Morea Creativa</p>
+              <h1 class="font-heading text-[40px] font-semibold leading-[1.02] tracking-[-.02em] md:text-[52px] lg:text-[64px]">
+                <span>Diseño para marcas con</span>
+                <span class="relative inline-block">
+                  <span>identidad propia</span>
+                  <svg viewBox="0 0 240 12" preserveAspectRatio="none" aria-hidden="true" class="h-3 text-primary absolute inset-x-0 -bottom-2 w-full">
+                    <path d="M1 8H197q10 0 15 -5q5 5 27 5" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke" fill="none" pathLength="1" stroke-dashoffset="0" stroke-dasharray="1 1"></path>
+                  </svg>
+                </span>
+              </h1>
+              <p class="mt-2 max-w-[45ch] text-xl leading-relaxed">Creamos identidades visuales, sitios web y piezas digitales para marcas que quieren comunicar con claridad y personalidad</p>
+              <div class="flex flex-col gap-3 sm:flex-row">
+                <a href="#proyectos" class="inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 font-bold transition duration-200 ease-out hover:brightness-90 motion-safe:hover:-translate-y-0.5 active:translate-y-0 bg-primary text-primary-foreground">
+                  Ver proyectos
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 5v14"></path>
+                    <path d="m19 12-7 7-7-7"></path>
+                  </svg>
+                </a>
+                <a href="#contacto" class="inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 font-bold transition duration-200 ease-out hover:brightness-90 motion-safe:hover:-translate-y-0.5 active:translate-y-0 border border-white hover:bg-white/10">Contame tu idea</a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="proyectos" tabindex="-1" class="scroll-mt-16 py-xl md:scroll-mt-[72px] md:py-xxl">
+          <div class="mx-auto w-full max-w-[1200px] px-6 md:px-10">
+            <svg viewBox="0 0 240 12" preserveAspectRatio="none" aria-hidden="true" class="h-3 text-primary mb-5 w-36">
+              <path d="M1 8H197q10 0 15 -5q5 5 27 5" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke" fill="none" pathLength="1" stroke-dashoffset="0" stroke-dasharray="1 1"></path>
+            </svg>
+            <p class="mb-2 text-sm font-medium text-muted-foreground">Proyectos</p>
+            <h2 class="font-heading text-[32px] font-semibold leading-[1.08] tracking-[-.015em] md:text-[38px] lg:text-[44px]">Proyectos</h2>
+            <p class="mb-lg mt-3 max-w-[60ch] text-[17px] leading-relaxed text-muted-foreground md:text-lg">Una muestra de cómo trabajamos. Reemplazá estos ejemplos por tus proyectos reales.</p>
+            <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-12 lg:gap-8">
+              <article class="group min-w-0 lg:col-span-5">
+                <div class="overflow-hidden rounded border border-border bg-muted">
+                  <img width="1200" height="1500" alt="Composición geométrica de cuadrados amarillos y crema" class="w-full object-cover transition-transform duration-200 ease-out motion-safe:group-hover:scale-[1.03] aspect-[4/5] lg:max-h-[450px]" src="assets/project-1.jpg" />
+                </div>
+                <div class="flex flex-col items-start gap-2 py-base">
+                  <p class="rounded bg-secondary px-2 py-1 text-sm text-foreground">Ejemplo — reemplazar por proyecto real</p>
+                  <h3 class="font-heading text-2xl font-semibold leading-tight">Proyecto de ejemplo 1</h3>
+                  <p class="text-sm font-medium text-muted-foreground">Identidad visual</p>
+                  <p class="text-muted-foreground">Necesidad: Describí acá qué necesitaba el cliente.</p>
+                  <p class="text-muted-foreground">Diseño: Contá brevemente cómo lo resolviste.</p>
+                </div>
+              </article>
+              <article class="group min-w-0 lg:col-span-7">
+                <div class="overflow-hidden rounded border border-border bg-muted">
+                  <img width="1600" height="1200" alt="Computadora portátil con código en pantalla" class="w-full object-cover transition-transform duration-200 ease-out motion-safe:group-hover:scale-[1.03] aspect-[4/3]" src="assets/project-2.jpg" />
+                </div>
+                <div class="flex flex-col items-start gap-2 py-base">
+                  <p class="rounded bg-secondary px-2 py-1 text-sm text-foreground">Ejemplo — reemplazar por proyecto real</p>
+                  <h3 class="font-heading text-2xl font-semibold leading-tight">Proyecto de ejemplo 2</h3>
+                  <p class="text-sm font-medium text-muted-foreground">Diseño web</p>
+                  <p class="text-muted-foreground">Necesidad: Describí acá qué necesitaba el cliente.</p>
+                  <p class="text-muted-foreground">Diseño: Contá brevemente cómo lo resolviste.</p>
+                </div>
+              </article>
+              <article class="group min-w-0 lg:col-span-4">
+                <div class="overflow-hidden rounded border border-border bg-muted">
+                  <img width="1200" height="1200" alt="Iconos de corazones sobre una mano extendida" class="w-full object-cover transition-transform duration-200 ease-out motion-safe:group-hover:scale-[1.03] aspect-square" src="assets/project-3.jpg" />
+                </div>
+                <div class="flex flex-col items-start gap-2 py-base">
+                  <p class="rounded bg-secondary px-2 py-1 text-sm text-foreground">Ejemplo — reemplazar por proyecto real</p>
+                  <h3 class="font-heading text-2xl font-semibold leading-tight">Proyecto de ejemplo 3</h3>
+                  <p class="text-sm font-medium text-muted-foreground">Diseño digital</p>
+                  <p class="text-muted-foreground">Necesidad: Describí acá qué necesitaba el cliente.</p>
+                  <p class="text-muted-foreground">Diseño: Contá brevemente cómo lo resolviste.</p>
+                </div>
+              </article>
+              <article class="group min-w-0 lg:col-span-8">
+                <div class="overflow-hidden rounded border border-border bg-muted">
+                  <img width="1600" height="1200" alt="Envase de papel kraft sin marca" class="w-full object-cover transition-transform duration-200 ease-out motion-safe:group-hover:scale-[1.03] aspect-[4/3]" src="assets/project-4.jpg" />
+                </div>
+                <div class="flex flex-col items-start gap-2 py-base">
+                  <p class="rounded bg-secondary px-2 py-1 text-sm text-foreground">Ejemplo — reemplazar por proyecto real</p>
+                  <h3 class="font-heading text-2xl font-semibold leading-tight">Proyecto de ejemplo 4</h3>
+                  <p class="text-sm font-medium text-muted-foreground">Identidad visual</p>
+                  <p class="text-muted-foreground">Necesidad: Describí acá qué necesitaba el cliente.</p>
+                  <p class="text-muted-foreground">Diseño: Contá brevemente cómo lo resolviste.</p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section id="servicios" tabindex="-1" class="scroll-mt-16 py-xl md:scroll-mt-[72px] md:py-xxl bg-secondary">
+          <div class="mx-auto w-full max-w-[1200px] px-6 md:px-10 grid grid-cols-1 gap-6 md:grid-cols-12 lg:gap-8">
+            <div class="md:col-span-5">
+              <p class="mb-2 text-sm font-medium text-muted-foreground">Servicios</p>
+              <h2 class="font-heading text-[32px] font-semibold leading-[1.08] tracking-[-.015em] md:text-[38px] lg:text-[44px]">Servicios</h2>
+              <svg viewBox="0 0 240 12" preserveAspectRatio="none" aria-hidden="true" class="h-3 text-primary mt-3 w-36">
+                <path d="M1 8H197q10 0 15 -5q5 5 27 5" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke" fill="none" pathLength="1" stroke-dashoffset="0" stroke-dasharray="1 1"></path>
+              </svg>
+            </div>
+            <div class="md:col-span-7">
+              <ul id="lista-servicios" tabindex="-1" class="scroll-mt-20">
+                <li class="border-t border-border py-5">
+                  <h3 class="font-heading text-2xl font-semibold">Identidad visual</h3>
+                  <p class="mt-2 text-[17px] leading-relaxed text-muted-foreground md:text-lg">Logos, paletas, tipografía y guías de marca.</p>
+                </li>
+                <li class="border-t border-border py-5">
+                  <h3 class="font-heading text-2xl font-semibold">Diseño web</h3>
+                  <p class="mt-2 text-[17px] leading-relaxed text-muted-foreground md:text-lg">Sitios, landing pages y diseño de interfaces.</p>
+                </li>
+                <li class="border-t border-border py-5">
+                  <h3 class="font-heading text-2xl font-semibold">Diseño digital</h3>
+                  <p class="mt-2 text-[17px] leading-relaxed text-muted-foreground md:text-lg">Campañas, redes sociales y piezas gráficas.</p>
+                </li>
+              </ul>
+              <a href="#lista-servicios" class="inline-flex min-h-11 items-center gap-2 font-bold underline decoration-primary underline-offset-4">
+                Ver todos los servicios
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14"></path>
+                  <path d="m12 5 7 7-7 7"></path>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <section class="scroll-mt-16 py-xl md:scroll-mt-[72px] md:py-xxl" aria-labelledby="sobre-morea">
+          <div class="mx-auto w-full max-w-[1200px] px-6 md:px-10 grid grid-cols-1 items-center gap-6 md:grid-cols-12 lg:gap-8">
+            <div class="relative h-[360px] overflow-hidden rounded md:col-span-5 md:h-auto md:aspect-[4/5]">
+              <div class="absolute inset-x-0 top-0 -bottom-9">
+                <img alt="Computadora portátil sobre un escritorio" width="1200" height="1500" class="h-full w-full object-cover" src="assets/about.jpg" />
+              </div>
+            </div>
+            <div class="md:col-span-6 md:col-start-7">
+              <svg viewBox="0 0 240 12" preserveAspectRatio="none" aria-hidden="true" class="h-3 text-primary mb-5 w-36">
+                <path d="M1 8H197q10 0 15 -5q5 5 27 5" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke" fill="none" pathLength="1" stroke-dashoffset="0" stroke-dasharray="1 1"></path>
+              </svg>
+              <h2 id="sobre-morea" class="mb-4 text-sm font-medium text-muted-foreground">Sobre Morea</h2>
+              <p class="font-heading text-[26px] leading-snug md:text-[32px]">Morea Creativa es un estudio de diseño con base en Uruguay. Trabajamos con emprendimientos y equipos que necesitan darle forma a una marca, ordenar su comunicación o llevar una idea a la web</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="contacto" tabindex="-1" class="scroll-mt-16 py-xl md:scroll-mt-[72px] md:py-xxl bg-accent text-accent-foreground">
+          <div class="mx-auto w-full max-w-[1200px] px-6 md:px-10 grid grid-cols-1 gap-6 md:grid-cols-12 lg:gap-8">
+            <div class="md:col-span-5">
+              <svg viewBox="0 0 240 12" preserveAspectRatio="none" aria-hidden="true" class="h-3 text-primary mb-5 w-36">
+                <path d="M1 8H197q10 0 15 -5q5 5 27 5" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke" fill="none" pathLength="1" stroke-dashoffset="0" stroke-dasharray="1 1"></path>
+              </svg>
+              <h2 class="font-heading text-[32px] font-semibold leading-[1.08] tracking-[-.015em] md:text-[38px] lg:text-[44px]">¿Qué tenés en mente?</h2>
+              <p class="mt-4 max-w-[34ch] text-[17px] leading-relaxed md:text-lg">Contanos de tu proyecto y vemos cómo ayudarte.</p>
+            </div>
+            <form class="flex min-w-0 flex-col gap-4 rounded border border-border bg-card p-5 text-card-foreground md:col-span-7 md:p-8" aria-describedby="contact-notice">
+              <div class="grid grid-cols-1 gap-4 lg:grid-cols-2">
+                <label class="flex min-w-0 flex-col gap-2 font-medium">
+                  Nombre
+                  <input class="min-h-12 w-full rounded border border-border bg-card px-3 py-2 text-base transition-colors duration-200 focus-visible:border-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary" autocomplete="name" required name="name" />
+                </label>
+                <label class="flex min-w-0 flex-col gap-2 font-medium">
+                  Correo
+                  <input class="min-h-12 w-full rounded border border-border bg-card px-3 py-2 text-base transition-colors duration-200 focus-visible:border-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary" autocomplete="email" required type="email" name="email" />
+                </label>
+              </div>
+              <label class="flex flex-col gap-2 font-medium">
+                Tipo de proyecto
+                <select class="min-h-12 w-full rounded border border-border bg-card px-3 py-2 text-base transition-colors duration-200 focus-visible:border-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary" name="projectType">
+                  <option>Identidad visual</option>
+                  <option>Diseño web</option>
+                  <option>Diseño digital</option>
+                  <option>Otro</option>
+                </select>
+              </label>
+              <label class="flex flex-col gap-2 font-medium">
+                Contanos tu idea
+                <textarea class="min-h-12 w-full rounded border border-border bg-card px-3 py-2 text-base transition-colors duration-200 focus-visible:border-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary resize-y" name="idea" rows="4" required></textarea>
+              </label>
+              <p id="contact-notice" class="text-sm text-muted-foreground">El envío de consultas aún no está habilitado.</p>
+              <button type="submit" disabled class="inline-flex min-h-12 w-full cursor-not-allowed items-center justify-center rounded-full bg-secondary px-6 font-bold text-secondary-foreground sm:w-fit">Enviar consulta</button>
+            </form>
+          </div>
+        </section>
+      </main>
+
+      <footer class="border-t border-border/30 bg-accent text-accent-foreground">
+        <div class="mx-auto max-w-[1200px] px-6 py-10 md:px-10">
+          <div class="flex flex-col justify-between gap-6 md:flex-row">
+            <div>
+              <a href="#inicio" class="inline-flex min-h-11 items-center font-heading text-2xl">Morea Creativa</a>
+              <p class="text-sm">Estudio de diseño con base en Uruguay</p>
+            </div>
+            <nav aria-label="Enlaces del pie" class="flex flex-wrap gap-x-6">
+              <a class="inline-flex min-h-11 items-center hover:underline" href="#inicio">Inicio</a>
+              <a class="inline-flex min-h-11 items-center hover:underline" href="#proyectos">Proyectos</a>
+              <a class="inline-flex min-h-11 items-center hover:underline" href="#servicios">Servicios</a>
+              <a class="inline-flex min-h-11 items-center hover:underline" href="eventos.html">Eventos</a>
+              <a class="inline-flex min-h-11 items-center hover:underline" href="#contacto">Contacto</a>
+            </nav>
+          </div>
+          <div class="mt-8 flex gap-1 text-sm">
+            <span>© 2026</span>
+            <span>Morea Creativa</span>
+          </div>
+          <svg viewBox="0 0 180 12" class="mt-4 h-3 w-44 text-primary" aria-hidden="true">
+            <path d="M1 8H145q7 0 12 -5q4 5 22 5" stroke="currentColor" stroke-width="2" fill="none"></path>
+          </svg>
+        </div>
+      </footer>
+    </div>
+
+    <div id="cookie-banner" class="fixed bottom-0 left-0 right-0 z-50 bg-white border-t border-gray-200 shadow-lg" role="alertdialog" aria-live="polite" aria-label="Cookie consent banner" aria-describedby="cookie-banner-description">
+      <div class="max-w-7xl mx-auto px-4 py-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div class="flex-1">
+            <h3 class="text-sm font-semibold text-gray-900 mb-1">Cookie Consent</h3>
+            <p id="cookie-banner-description" class="text-sm text-gray-600">We serve cookies. We use tools, such as cookies, to enable essential services and functionality on our site and to collect data on how visitors interact with our site, products and services. By clicking Accept, you agree to our use of these tools for advertising, analytics and support.</p>
+          </div>
+          <div class="flex items-center gap-3 flex-shrink-0">
+            <button type="button" data-cookie="decline" class="inline-flex items-center justify-center gap-2 text-sm font-medium bg-secondary text-secondary-foreground hover:bg-secondary/80 h-9 rounded-[var(--radius-button)] px-3 whitespace-nowrap">Decline</button>
+            <button type="button" data-cookie="accept" class="inline-flex items-center justify-center gap-2 text-sm font-medium bg-primary text-primary-foreground hover:bg-primary/90 h-9 rounded-[var(--radius-button)] px-3 whitespace-nowrap">Accept</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const nav = document.getElementById("main-nav");
+      const toggle = document.getElementById("nav-toggle");
+      toggle.addEventListener("click", () => {
+        const open = nav.classList.toggle("is-open");
+        toggle.setAttribute("aria-expanded", String(open));
+        toggle.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
+      });
+      nav.addEventListener("click", (event) => {
+        if (event.target.closest("a")) nav.classList.remove("is-open");
+      });
+      const banner = document.getElementById("cookie-banner");
+      banner.addEventListener("click", (event) => {
+        if (event.target.closest("[data-cookie]")) banner.remove();
+      });
+    </script>
+  </body>
+</html>
