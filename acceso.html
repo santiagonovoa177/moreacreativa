@@ -11,15 +11,46 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Allura&amp;family=Cormorant+Garamond:wght@600&amp;family=Montserrat:wght@400;600&amp;display=swap">
+    <link rel="stylesheet" href="css/airo.css">
     <link rel="stylesheet" href="css/acceso.css">
   </head>
   <body>
-    <main class="sheet">
+    <div class="min-h-screen bg-background flex flex-col">
+      <header class="sticky top-0 z-50 border-b border-border bg-background">
+        <div class="mx-auto flex h-[63px] max-w-[1200px] items-center justify-between gap-4 px-6 md:h-[71px] md:px-10">
+          <a href="index.html#inicio" class="flex min-h-11 items-center">
+            <img width="200" height="48" alt="Morea Creativa" class="h-8 w-auto object-contain md:h-9" src="assets/logo.png" />
+          </a>
+          <button id="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Abrir menú" class="grid h-11 w-11 place-items-center lg:hidden">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="4" x2="20" y1="12" y2="12"></line>
+              <line x1="4" x2="20" y1="6" y2="6"></line>
+              <line x1="4" x2="20" y1="18" y2="18"></line>
+            </svg>
+          </button>
+          <nav id="main-nav" aria-label="Navegación principal" class="hidden fixed inset-x-0 bottom-0 top-16 flex-col gap-4 overflow-auto bg-background px-6 py-10 font-heading text-2xl md:top-[72px] lg:static lg:flex lg:flex-row lg:gap-7 lg:overflow-visible lg:p-0 lg:font-sans lg:text-sm">
+            <a href="index.html#inicio" class="flex min-h-11 items-center font-medium transition-colors duration-200 hover:underline">Inicio</a>
+            <a href="index.html#proyectos" class="flex min-h-11 items-center font-medium transition-colors duration-200 hover:underline">Proyectos</a>
+            <a href="index.html#servicios" class="flex min-h-11 items-center font-medium transition-colors duration-200 hover:underline">Servicios</a>
+            <a href="eventos.html" class="flex min-h-11 items-center font-medium transition-colors duration-200 hover:underline">Eventos</a>
+            <a href="index.html#contacto" class="flex min-h-11 items-center font-medium transition-colors duration-200 hover:underline">Contacto</a>
+          </nav>
+          <a href="index.html#contacto" class="hidden min-h-11 items-center rounded-full bg-primary px-5 font-bold text-primary-foreground transition duration-200 hover:brightness-90 motion-safe:hover:-translate-y-0.5 active:translate-y-0 lg:inline-flex">Contame tu idea</a>
+        </div>
+      </header>
+
+      <main class="access-stage">
+        <a class="back" href="eventos.html" aria-label="Volver">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 12H5"></path>
+            <path d="m12 19-7-7 7-7"></path>
+          </svg>
+        </a>
+        <div class="sheet">
       <p class="seal" aria-hidden="true">DyF</p>
       <h1>Dani <i>y</i> Fede</h1>
 
       <section id="gate">
-        <p class="lede">Prepará el enlace de cada invitado.</p>
         <form id="gate-form">
           <label for="usuario">Usuario
             <input id="usuario" name="username" autocomplete="username" required spellcheck="false">
@@ -61,7 +92,34 @@
         </form>
         <button id="leave" class="text-button" type="button">Cerrar sesión</button>
       </section>
-    </main>
+        </div>
+      </main>
+
+      <footer class="border-t border-border/30 bg-accent text-accent-foreground">
+        <div class="mx-auto max-w-[1200px] px-6 py-10 md:px-10">
+          <div class="flex flex-col justify-between gap-6 md:flex-row">
+            <div>
+              <a href="index.html#inicio" class="inline-flex min-h-11 items-center font-heading text-2xl">Morea Creativa</a>
+              <p class="text-sm">Estudio de diseño con base en Uruguay</p>
+            </div>
+            <nav aria-label="Enlaces del pie" class="flex flex-wrap gap-x-6">
+              <a class="inline-flex min-h-11 items-center hover:underline" href="index.html#inicio">Inicio</a>
+              <a class="inline-flex min-h-11 items-center hover:underline" href="index.html#proyectos">Proyectos</a>
+              <a class="inline-flex min-h-11 items-center hover:underline" href="index.html#servicios">Servicios</a>
+              <a class="inline-flex min-h-11 items-center hover:underline" href="eventos.html">Eventos</a>
+              <a class="inline-flex min-h-11 items-center hover:underline" href="index.html#contacto">Contacto</a>
+            </nav>
+          </div>
+          <div class="mt-8 flex gap-1 text-sm">
+            <span>© 2026</span>
+            <span>Morea Creativa</span>
+          </div>
+          <svg viewBox="0 0 180 12" class="mt-4 h-3 w-44 text-primary" aria-hidden="true">
+            <path d="M1 8H145q7 0 12 -5q4 5 22 5" stroke="currentColor" stroke-width="2" fill="none"></path>
+          </svg>
+        </div>
+      </footer>
+    </div>
     <script src="acceso.js"></script>
   </body>
 </html>

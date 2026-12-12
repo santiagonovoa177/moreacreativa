@@ -120,6 +120,19 @@ const moreaAuth = (() => {
 })();
 
 if (typeof document !== "undefined") {
+  const nav = document.getElementById("main-nav");
+  const toggle = document.getElementById("nav-toggle");
+  if (nav && toggle) {
+    toggle.addEventListener("click", () => {
+      const open = nav.classList.toggle("is-open");
+      toggle.setAttribute("aria-expanded", String(open));
+      toggle.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
+    });
+    nav.addEventListener("click", (event) => {
+      if (event.target.closest("a")) nav.classList.remove("is-open");
+    });
+  }
+
   const USER = "admin";
   const ITERATIONS = 80000;
   const SALT = "53f396c4a404c4a3b98ecfaf5a6e83c4";
