@@ -1,3 +1,27 @@
+.invitation-opening { position: relative; }
+
+.access-seal {
+  position: absolute;
+  z-index: 6;
+  top: 18px;
+  right: 18px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #364737;
+  color: #fff9eb;
+  text-decoration: none;
+}
+
+.access-seal:hover { background: #485c47; }
+
+.access-seal:focus-visible {
+  outline: 2px solid #b07d3f;
+  outline-offset: 3px;
+}
+
 /* Desktop only. Phones keep the original card. */
 @media (min-width: 1100px) {
   body {
