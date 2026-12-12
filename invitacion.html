@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' 'unsafe-inline' https://open.spotify.com https://*.spotifycdn.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: https://i.scdn.co https://*.scdn.co; frame-src https://open.spotify.com https://*.spotify.com https://*.spotifycdn.com; connect-src 'self' https://open.spotify.com https://*.spotify.com https://*.scdn.co https://fonts.googleapis.com https://fonts.gstatic.com; form-action https://script.google.com">
 <meta name="theme-color" content="#eeeadf">
 <title>Dani y Fede · Invitación de casamiento</title>
 <link rel="icon" href="assets/favicon.png" type="image/png">
@@ -356,25 +358,6 @@ body{background:#e9ddcb}
 <link rel="stylesheet" href="css/eventos-desktop.css?v=10">
 </head>
 <body>
-<section class="sender-panel" id="sender-panel" aria-labelledby="sender-title" hidden>
-  <p class="label">Dani y Fede</p>
-  <h1 id="sender-title">Enviar invitaciones</h1>
-  <label for="sender-seats">Lugares reservados (hasta 5)</label>
-  <select id="sender-seats">
-    <option value="1">1 lugar</option><option value="2">2 lugares</option>
-    <option value="3">3 lugares</option><option value="4" selected>4 lugares</option>
-    <option value="5">5 lugares</option>
-  </select>
-  <p id="sender-selection" role="status"></p>
-  <label for="sender-message">Mensaje para WhatsApp</label>
-  <textarea id="sender-message" rows="8" readonly></textarea>
-  <div class="sender-actions">
-    <button class="button" id="copy-invitation" type="button">Copiar mensaje</button>
-    <a class="button" id="open-whatsapp" target="_blank" rel="noopener noreferrer">Abrir WhatsApp</a>
-    <a class="button" id="guest-preview" target="_blank" rel="noopener noreferrer">Ver invitación</a>
-  </div>
-  <p id="sender-copy-status" role="status"></p>
-</section>
 <section id="invitation-opening" class="invitation-opening" aria-labelledby="opening-title" hidden>
 <div class="opening-stack">
 <button id="open-invitation" class="opening-button" type="button" aria-labelledby="opening-title">
@@ -390,21 +373,6 @@ body{background:#e9ddcb}
 
   <span class="button" id="opening-title">Abrir invitación</span>
 </button>
-<form class="opening-generator" id="opening-generator" hidden>
-  <label for="opening-count">Lugares reservados</label>
-  <select id="opening-count">
-    <option value="1">1 lugar</option><option value="2">2 lugares</option><option value="3">3 lugares</option>
-    <option value="4" selected>4 lugares</option><option value="5">5 lugares</option>
-  </select>
-  <button type="submit" class="button">Generar enlace</button>
-  <div id="opening-link-result" hidden>
-    <label for="opening-link">Enlace para enviar</label>
-    <input id="opening-link" type="url" readonly>
-    <button class="button" type="button" id="opening-copy-link">Copiar enlace</button>
-    <a class="button" id="opening-try-link" target="_blank" rel="noopener noreferrer">Ver enlace</a>
-  </div>
-  <p id="opening-link-status" role="status"></p>
-</form>
 </div>
 </section>
 <main id="guest-invitation">
@@ -614,173 +582,98 @@ const giftDialog = document.getElementById('gift-dialog');
 document.getElementById('show-gift').addEventListener('click', () => giftDialog.showModal());
 
 
-const pageParams = new URLSearchParams(location.search);
-const senderPanel = document.getElementById('sender-panel');
-if (pageParams.get('preparar') === '1') {
-  document.getElementById('guest-invitation').hidden = true;
-  senderPanel.hidden = false;
-  const selector = document.getElementById('sender-seats');
-  const message = document.getElementById('sender-message');
-  const status = document.getElementById('sender-copy-status');
-  function updateSender() {
-    const seats = Number(selector.value);
-    const places = seats === 1 ? '1 lugar' : seats + ' lugares';
-    const reserved = seats === 1 ? 'reservado' : 'reservados';
-    const inviteUrl = new URL(invitationPageUrl());
-    inviteUrl.search = '';
-    inviteUrl.hash = '';
-    inviteUrl.searchParams.set('lugares', seats);
-    message.value = 'Hola, queremos invitarte a nuestro casamiento.\nDani y Fede\n\n' +
-      places + '\nTenemos ' + reserved + ' ' + places +
-      ' para ti.\n\n¡Te esperamos! Confirma tu asistencia.\n' + inviteUrl.href;
-    document.getElementById('sender-selection').textContent = 'Invitación actualizada · ' + places;
-    document.getElementById('guest-preview').href = inviteUrl.href;
-    document.getElementById('open-whatsapp').href = 'https://wa.me/?text=' + encodeURIComponent(message.value);
-    status.textContent = '';
-  }
-  selector.addEventListener('change', updateSender);
-  document.getElementById('copy-invitation').addEventListener('click', async () => {
-    try {
-      await navigator.clipboard.writeText(message.value);
-      status.textContent = 'Mensaje copiado.';
-    } catch {
-      message.focus();
-      message.select();
-      status.textContent = document.execCommand('copy') ? 'Mensaje copiado.' : 'El mensaje está seleccionado para copiar.';
-    }
-  });
-  updateSender();
-}
-const isSender = pageParams.get('preparar') === '1';
 const opening = document.getElementById('invitation-opening');
 const openButton = document.getElementById('open-invitation');
 const guestInvitation = document.getElementById('guest-invitation');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-if (!isSender) {
-  let entryPlayer;
-  let openingRequested = false;
-  window.onSpotifyIframeApiReady = api => {
-    api.createController(document.getElementById('entry-track'), {
-      width:'100%',height:80,uri:'spotify:track:1bhUWB0zJMIKr9yVPrkEuI'
-    }, controller => {
-      entryPlayer = controller;
-      if (openingRequested) controller.play();
+let entryPlayer;
+let openingRequested = false;
+window.onSpotifyIframeApiReady = api => {
+  api.createController(document.getElementById('entry-track'), {
+    width:'100%',height:80,uri:'spotify:track:1bhUWB0zJMIKr9yVPrkEuI'
+  }, controller => {
+    entryPlayer = controller;
+    if (openingRequested) controller.play();
+  });
+  const songMount = document.getElementById('song-embed');
+  const songButton = document.getElementById('song-play');
+  if (!songMount || !songButton) return;
+  api.createController(songMount, {
+    width: 300,
+    height: 80,
+    uri: 'spotify:track:1bhUWB0zJMIKr9yVPrkEuI'
+  }, controller => {
+    const fill = document.getElementById('song-bar-fill');
+    const bar = document.getElementById('song-bar');
+    let duration = 0;
+    songButton.addEventListener('click', () => controller.togglePlay());
+    controller.addListener('playback_update', event => {
+      const data = event.data || {};
+      duration = data.duration || duration;
+      const paused = data.isPaused !== false;
+      songButton.classList.toggle('is-playing', !paused);
+      songButton.setAttribute('aria-label', paused ? 'Reproducir Perfect Duet' : 'Pausar Perfect Duet');
+      if (duration) {
+        const progress = Math.min(100, (data.position / duration) * 100);
+        fill.style.width = progress + '%';
+        bar.setAttribute('aria-valuenow', String(Math.round(progress)));
+      }
     });
-    const songMount = document.getElementById('song-embed');
-    const songButton = document.getElementById('song-play');
-    if (!songMount || !songButton) return;
-    api.createController(songMount, {
-      width: 300,
-      height: 80,
-      uri: 'spotify:track:1bhUWB0zJMIKr9yVPrkEuI'
-    }, controller => {
-      const fill = document.getElementById('song-bar-fill');
-      const bar = document.getElementById('song-bar');
-      let duration = 0;
-      songButton.addEventListener('click', () => controller.togglePlay());
-      controller.addListener('playback_update', event => {
-        const data = event.data || {};
-        duration = data.duration || duration;
-        const paused = data.isPaused !== false;
-        songButton.classList.toggle('is-playing', !paused);
-        songButton.setAttribute('aria-label', paused ? 'Reproducir Perfect Duet' : 'Pausar Perfect Duet');
-        if (duration) {
-          const progress = Math.min(100, (data.position / duration) * 100);
-          fill.style.width = progress + '%';
-          bar.setAttribute('aria-valuenow', String(Math.round(progress)));
-        }
-      });
-      const seekTo = ratio => {
-        if (!duration) return;
-        controller.seek(Math.min(1, Math.max(0, ratio)) * duration);
-      };
-      bar.addEventListener('click', event => {
-        const rect = bar.getBoundingClientRect();
-        seekTo((event.clientX - rect.left) / rect.width);
-      });
-      bar.addEventListener('keydown', event => {
-        if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
-        event.preventDefault();
-        const current = Number(bar.getAttribute('aria-valuenow')) || 0;
-        seekTo((current + (event.key === 'ArrowRight' ? 5 : -5)) / 100);
-      });
+    const seekTo = ratio => {
+      if (!duration) return;
+      controller.seek(Math.min(1, Math.max(0, ratio)) * duration);
+    };
+    bar.addEventListener('click', event => {
+      const rect = bar.getBoundingClientRect();
+      seekTo((event.clientX - rect.left) / rect.width);
     });
-  };
-  const embed = document.createElement('script');
-  embed.src = 'https://open.spotify.com/embed/iframe-api/v1';
-  document.head.append(embed);
-  if (!location.hash) {
-    guestInvitation.hidden = true;
-    opening.hidden = false;
-    if (!hasReservation) {
-      const generator = document.getElementById('opening-generator');
-      const quantity = document.getElementById('opening-count');
-      const result = document.getElementById('opening-link-result');
-      const output = document.getElementById('opening-link');
-      const tryLink = document.getElementById('opening-try-link');
-      const feedback = document.getElementById('opening-link-status');
-      generator.hidden = false;
-      generator.addEventListener('submit', event => {
-        event.preventDefault();
-        const base = invitationPageUrl();
-        const url = new URL(base);
-        url.search = '';
-        url.hash = '';
-        url.searchParams.set('lugares', quantity.value);
-        output.value = tryLink.href = url.href;
-        result.hidden = false;
-        feedback.textContent = 'Enlace listo para enviar.';
-      });
-      quantity.addEventListener('change', () => {
-        result.hidden = true;
-        feedback.textContent = '';
-      });
-      document.getElementById('opening-copy-link').addEventListener('click', async () => {
-        try {
-          await navigator.clipboard.writeText(output.value);
-          feedback.textContent = 'Enlace copiado.';
-        } catch {
-          output.focus();
-          output.select();
-          feedback.textContent = 'El enlace está seleccionado para copiar.';
-        }
-      });
+    bar.addEventListener('keydown', event => {
+      if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
+      event.preventDefault();
+      const current = Number(bar.getAttribute('aria-valuenow')) || 0;
+      seekTo((current + (event.key === 'ArrowRight' ? 5 : -5)) / 100);
+    });
+  });
+};
+const embed = document.createElement('script');
+embed.src = 'https://open.spotify.com/embed/iframe-api/v1';
+document.head.append(embed);
+if (!location.hash) {
+  guestInvitation.hidden = true;
+  opening.hidden = false;
+  openButton.addEventListener('click', () => {
+    openingRequested = true;
+    if (entryPlayer) entryPlayer.play();
+    openButton.disabled = true;
+    openButton.classList.add('opening');
+    const reveal = () => {
+      opening.hidden = true;
+      guestInvitation.hidden = false;
+      const heading = guestInvitation.querySelector('h1');
+      heading.tabIndex = -1;
+      heading.focus({preventScroll:true});
+      guestInvitation.classList.add('just-opened');
+    };
+    if (reducedMotion.matches) {
+      setTimeout(reveal, 1650);
+    } else {
+      setTimeout(() => opening.classList.add('leaving'), 3250);
+      setTimeout(reveal, 3900);
     }
-    openButton.addEventListener('click', () => {
-      openingRequested = true;
-      if (entryPlayer) entryPlayer.play();
-      openButton.disabled = true;
-      openButton.classList.add('opening');
-      const reveal = () => {
-        opening.hidden = true;
-        guestInvitation.hidden = false;
-        const heading = guestInvitation.querySelector('h1');
-        heading.tabIndex = -1;
-        heading.focus({preventScroll:true});
-        guestInvitation.classList.add('just-opened');
-      };
-      if (reducedMotion.matches) {
-        setTimeout(reveal, 1650);
-      } else {
-        setTimeout(() => opening.classList.add('leaving'), 3250);
-        setTimeout(reveal, 3900);
-      }
-    }, {once:true});
-  }
-
-  if ('IntersectionObserver' in window && !reducedMotion.matches) {
-    const images = new IntersectionObserver(entries => {
-      for (const entry of entries) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('photo-enter');
-          images.unobserve(entry.target);
-        }
-      }
-    }, {threshold:.12});
-    document.querySelectorAll('.mosaic .gallery-photo, .closing-finale').forEach(photo => images.observe(photo));
-  }
+  }, {once:true});
 }
 
+if ('IntersectionObserver' in window && !reducedMotion.matches) {
+  const images = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('photo-enter');
+        images.unobserve(entry.target);
+      }
+    }
+  }, {threshold:.12});
+  document.querySelectorAll('.mosaic .gallery-photo, .closing-finale').forEach(photo => images.observe(photo));
+}
 
 rsvpForm.addEventListener('submit', () => {
   const restriction = document.getElementById('dietary-choice').value;

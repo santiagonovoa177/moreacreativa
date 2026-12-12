@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es-UY">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex,nofollow">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; frame-src 'none'; connect-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com; form-action 'none'">
+    <title>Invitaciones | Dani y Fede</title>
+    <link rel="icon" href="assets/favicon.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Allura&amp;family=Cormorant+Garamond:wght@600&amp;family=Montserrat:wght@400;600&amp;display=swap">
+    <link rel="stylesheet" href="css/acceso.css">
+  </head>
+  <body>
+    <main class="sheet">
+      <p class="seal" aria-hidden="true">DyF</p>
+      <h1>Dani <i>y</i> Fede</h1>
+
+      <section id="gate">
+        <p class="lede">Prepará el enlace de cada invitado.</p>
+        <form id="gate-form">
+          <label for="usuario">Usuario
+            <input id="usuario" name="username" autocomplete="username" required spellcheck="false">
+          </label>
+          <label for="clave">Contraseña
+            <input id="clave" name="password" type="password" autocomplete="current-password" required>
+          </label>
+          <button id="entrar" class="button wide" type="submit">Entrar</button>
+          <p id="gate-notice" class="notice" role="alert"></p>
+        </form>
+      </section>
+
+      <section id="studio" hidden>
+        <p class="lede">Elegí los lugares y generá el enlace para enviar.</p>
+        <form id="invite-form">
+          <label class="seat-label" for="seat-count">Lugares reservados</label>
+          <div class="seat-row">
+            <select id="seat-count">
+              <option value="1">1 lugar</option>
+              <option value="2">2 lugares</option>
+              <option value="3">3 lugares</option>
+              <option value="4" selected>4 lugares</option>
+              <option value="5">5 lugares</option>
+            </select>
+            <button class="button" type="submit">Generar enlace</button>
+          </div>
+          <div id="invite-result" hidden>
+            <label for="invite-link">Enlace para enviar
+              <input id="invite-link" type="url" readonly>
+            </label>
+            <div class="actions">
+              <button id="copy-link" class="button" type="button">Copiar enlace</button>
+              <button id="copy-message" class="button" type="button">Copiar mensaje</button>
+              <a id="open-whatsapp" class="button" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+              <a id="preview-invite" class="button" target="_blank" rel="noopener noreferrer">Ver invitación</a>
+            </div>
+          </div>
+          <p id="invite-status" role="status"></p>
+        </form>
+        <button id="leave" class="text-button" type="button">Cerrar sesión</button>
+      </section>
+    </main>
+    <script src="acceso.js"></script>
+  </body>
+</html>

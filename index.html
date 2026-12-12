@@ -3,6 +3,8 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; frame-src 'none'; connect-src 'self'; form-action 'none'" />
     <title>Morea Creativa</title>
     <link rel="icon" href="assets/favicon.png" type="image/png" />
     <meta
@@ -256,21 +258,6 @@
       </footer>
     </div>
 
-    <div id="cookie-banner" class="fixed bottom-0 left-0 right-0 z-50 bg-white border-t border-gray-200 shadow-lg" role="alertdialog" aria-live="polite" aria-label="Cookie consent banner" aria-describedby="cookie-banner-description">
-      <div class="max-w-7xl mx-auto px-4 py-4 sm:px-6 lg:px-8">
-        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-          <div class="flex-1">
-            <h3 class="text-sm font-semibold text-gray-900 mb-1">Cookie Consent</h3>
-            <p id="cookie-banner-description" class="text-sm text-gray-600">We serve cookies. We use tools, such as cookies, to enable essential services and functionality on our site and to collect data on how visitors interact with our site, products and services. By clicking Accept, you agree to our use of these tools for advertising, analytics and support.</p>
-          </div>
-          <div class="flex items-center gap-3 flex-shrink-0">
-            <button type="button" data-cookie="decline" class="inline-flex items-center justify-center gap-2 text-sm font-medium bg-secondary text-secondary-foreground hover:bg-secondary/80 h-9 rounded-[var(--radius-button)] px-3 whitespace-nowrap">Decline</button>
-            <button type="button" data-cookie="accept" class="inline-flex items-center justify-center gap-2 text-sm font-medium bg-primary text-primary-foreground hover:bg-primary/90 h-9 rounded-[var(--radius-button)] px-3 whitespace-nowrap">Accept</button>
-          </div>
-        </div>
-      </div>
-    </div>
-
     <script>
       const nav = document.getElementById("main-nav");
       const toggle = document.getElementById("nav-toggle");
@@ -282,9 +269,8 @@
       nav.addEventListener("click", (event) => {
         if (event.target.closest("a")) nav.classList.remove("is-open");
       });
-      const banner = document.getElementById("cookie-banner");
-      banner.addEventListener("click", (event) => {
-        if (event.target.closest("[data-cookie]")) banner.remove();
+      document.querySelector("#contacto form").addEventListener("submit", (event) => {
+        event.preventDefault();
       });
     </script>
   </body>
