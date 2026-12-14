@@ -720,7 +720,8 @@ if ('IntersectionObserver' in window && !reducedMotion.matches) {
   document.querySelectorAll('.mosaic .gallery-photo, .closing-finale').forEach(photo => images.observe(photo));
 }
 
-rsvpForm.addEventListener('submit', () => {
+rsvpForm.addEventListener('submit', (event) => {
+  event.preventDefault();
   const restriction = document.getElementById('dietary-choice').value;
   const comment = document.getElementById('rsvp-comments').value.trim();
   const names = [...companionNames.querySelectorAll('input')].map((input) => input.value.trim()).filter(Boolean);
@@ -728,8 +729,28 @@ rsvpForm.addEventListener('submit', () => {
   document.getElementById('rsvp-restriction').value = restriction;
   document.getElementById('rsvp-comment').value = comment;
   document.getElementById('rsvp-notes').value = [restriction, comment && 'Comentario: ' + comment].filter(Boolean).join(' · ');
-  const button = document.getElementById('send-rsvp');
-  button.disabled = true;
+  const frame = document.createElement('iframe');
+  frame.name = 'rsvp-send';
+  frame.hidden = true;
+  const transport = document.createElement('form');
+  transport.method = 'POST';
+  transport.action = responseEndpoint;
+  transport.target = frame.name;
+  transport.acceptCharset = 'UTF-8';
+  for (const [key, value] of new FormData(rsvpForm).entries()) {
+    const input = document.createElement('input');
+    input.type = 'hidden';
+    input.name = key;
+    input.value = value;
+    transport.append(input);
+  }
+  document.body.append(frame, transport);
+  transport.submit();
+  window.setTimeout(() => {
+    transport.remove();
+    frame.remove();
+  }, 4000);
+  document.getElementById('send-rsvp').disabled = true;
   document.getElementById('rsvp-status').textContent = 'Quedó anotado en la hoja.';
 });
 
