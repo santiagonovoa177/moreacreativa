@@ -93,10 +93,7 @@
 
       const frame = document.getElementById("evento-frame");
       const invitationQuery = new URLSearchParams(location.search);
-      invitationQuery.set("v", "21");
-      if (invitationQuery.has("lugares") || invitationQuery.has("inv")) {
-        location.replace("invitacion.html?" + invitationQuery.toString() + location.hash);
-      } else {
+      invitationQuery.set("v", "22");
       frame.src = "invitacion.html?" + invitationQuery.toString() + location.hash;
 
       const sheetUrl = "https://script.google.com/macros/s/AKfycbyOJD0hViFaM1pLh7DU3UKFvg1hsN18IhcGKXXBGM9msJ0pavknwlaNPzR6Amymej0kQA/exec";
@@ -163,7 +160,6 @@
         });
       });
       window.addEventListener("resize", fitFrame);
-      }
     </script>
   </body>
 </html>
