@@ -491,6 +491,8 @@ body{background:#e9ddcb}
 </fieldset>
 <input type="hidden" name="companions" id="companion-list">
 <input type="hidden" name="notes" id="rsvp-notes">
+<input type="hidden" name="restriction" id="rsvp-restriction">
+<input type="hidden" name="comment" id="rsvp-comment">
 <input type="hidden" name="inv" id="invite-id">
 <button class="button" type="submit" id="send-rsvp" disabled>Enviar confirmación</button>
 <p class="note" id="rsvp-status">Vista previa. Pendiente de conectar con la planilla.</p>
@@ -723,6 +725,8 @@ rsvpForm.addEventListener('submit', () => {
   const comment = document.getElementById('rsvp-comments').value.trim();
   const names = [...companionNames.querySelectorAll('input')].map((input) => input.value.trim()).filter(Boolean);
   document.getElementById('companion-list').value = names.join(', ');
+  document.getElementById('rsvp-restriction').value = restriction;
+  document.getElementById('rsvp-comment').value = comment;
   document.getElementById('rsvp-notes').value = [restriction, comment && 'Comentario: ' + comment].filter(Boolean).join(' · ');
   const button = document.getElementById('send-rsvp');
   button.disabled = true;
