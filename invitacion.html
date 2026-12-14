@@ -735,24 +735,29 @@ rsvpForm.addEventListener('submit', (event) => {
     notes: [restriction, comment && ('Comentario: ' + comment)].filter(Boolean).join(' · '),
     inv: document.getElementById('invite-id').value
   };
-  const frame = document.createElement('iframe');
-  frame.name = 'rsvp-send';
-  frame.setAttribute('aria-hidden', 'true');
-  frame.style.cssText = 'position:fixed;left:0;top:0;width:1px;height:1px;opacity:0;border:0';
-  const transport = document.createElement('form');
-  transport.method = 'POST';
-  transport.action = responseEndpoint;
-  transport.target = frame.name;
-  transport.acceptCharset = 'UTF-8';
-  for (const [key, value] of Object.entries(fields)) {
-    const input = document.createElement('input');
-    input.type = 'hidden';
-    input.name = key;
-    input.value = value;
-    transport.append(input);
+  const parentSend = window.parent && window.parent !== window && window.parent.moreaSendRsvp;
+  if (typeof parentSend === 'function') {
+    parentSend(fields);
+  } else {
+    const frame = document.createElement('iframe');
+    frame.name = 'rsvp-send';
+    frame.setAttribute('aria-hidden', 'true');
+    frame.style.cssText = 'position:fixed;left:0;top:0;width:1px;height:1px;opacity:0;border:0';
+    const transport = document.createElement('form');
+    transport.method = 'POST';
+    transport.action = responseEndpoint;
+    transport.target = frame.name;
+    transport.acceptCharset = 'UTF-8';
+    for (const [key, value] of Object.entries(fields)) {
+      const input = document.createElement('input');
+      input.type = 'hidden';
+      input.name = key;
+      input.value = value;
+      transport.append(input);
+    }
+    document.body.append(frame, transport);
+    transport.submit();
   }
-  document.body.append(frame, transport);
-  transport.submit();
   document.getElementById('send-rsvp').disabled = true;
   document.getElementById('rsvp-status').textContent = 'Quedó anotado en la hoja.';
 });

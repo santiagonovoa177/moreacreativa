@@ -93,7 +93,7 @@
 
       const frame = document.getElementById("evento-frame");
       const invitationQuery = new URLSearchParams(location.search);
-      invitationQuery.set("v", "19");
+      invitationQuery.set("v", "20");
       frame.src = "invitacion.html?" + invitationQuery.toString() + location.hash;
 
       const sheetUrl = "https://script.google.com/macros/s/AKfycbyOJD0hViFaM1pLh7DU3UKFvg1hsN18IhcGKXXBGM9msJ0pavknwlaNPzR6Amymej0kQA/exec";
@@ -119,7 +119,13 @@
         window.setTimeout(() => {
           form.remove();
           log.remove();
-        }, 4000);
+        }, 30000);
+      };
+      window.moreaSendRsvp = (fields) => {
+        const allowed = ["name", "attendance", "count", "companions", "restriction", "comment", "notes", "inv"];
+        const clean = {};
+        for (const key of allowed) clean[key] = fields && fields[key] == null ? "" : String(fields[key]);
+        postSheet(clean);
       };
       window.addEventListener("message", (event) => {
         if (event.origin !== location.origin) return;
