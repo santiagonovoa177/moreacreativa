@@ -153,6 +153,7 @@ if (typeof document !== "undefined") {
   const SHEET_URL = "https://script.google.com/macros/s/AKfycbyOJD0hViFaM1pLh7DU3UKFvg1hsN18IhcGKXXBGM9msJ0pavknwlaNPzR6Amymej0kQA/exec";
   const seats = document.getElementById("seat-count");
   const guestName = document.getElementById("guest-name");
+  const guestNames = document.getElementById("guest-names");
   const inviteForm = document.getElementById("invite-form");
   const result = document.getElementById("invite-result");
   const linkField = document.getElementById("invite-link");
@@ -196,6 +197,24 @@ if (typeof document !== "undefined") {
     url.searchParams.set("lugares", String(count));
     url.searchParams.set("inv", inviteId);
     return url.href;
+  };
+
+  const renderGuestNames = () => {
+    const total = Number(seats.value) || 1;
+    const typed = [...guestNames.querySelectorAll("input")].map((input) => input.value);
+    guestNames.replaceChildren();
+    for (let person = 2; person <= total; person += 1) {
+      const label = document.createElement("label");
+      const input = document.createElement("input");
+      input.id = "guest-name-" + person;
+      input.maxLength = 80;
+      input.required = true;
+      input.autocomplete = "name";
+      input.value = typed[person - 2] || "";
+      label.htmlFor = input.id;
+      label.append("Persona " + person, input);
+      guestNames.append(label);
+    }
   };
 
   const inviteId = () => {
@@ -302,8 +321,9 @@ if (typeof document !== "undefined") {
     }
     const name = guestName.value.trim();
     const count = Number(seats.value);
-    if (!name || !/^[1-5]$/.test(String(count))) {
-      status.textContent = "Escribí el nombre y elegí los lugares.";
+    const companions = [...guestNames.querySelectorAll("input")].map((input) => input.value.trim());
+    if (!name || !/^[1-5]$/.test(String(count)) || companions.some((item) => !item)) {
+      status.textContent = "Escribí el nombre de cada persona y elegí los lugares.";
       return;
     }
     const id = inviteId();
@@ -313,6 +333,7 @@ if (typeof document !== "undefined") {
       accion: "alta",
       nombre: name,
       lugares: String(count),
+      companions: companions.join(", "),
       enlace: href,
       inv: id
     });
@@ -328,8 +349,13 @@ if (typeof document !== "undefined") {
     status.textContent = "";
   };
 
-  seats.addEventListener("change", clearInvite);
+  seats.addEventListener("change", () => {
+    renderGuestNames();
+    clearInvite();
+  });
   guestName.addEventListener("input", clearInvite);
+  guestNames.addEventListener("input", clearInvite);
+  renderGuestNames();
 
   document.getElementById("copy-link").addEventListener("click", async () => {
     const copied = await copyText(linkField.value, linkField);

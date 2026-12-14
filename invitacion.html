@@ -477,7 +477,7 @@ body{background:#e9ddcb}
 <option value="">Elegí una cantidad</option><option value="1">1 persona</option><option value="2">2 personas</option><option value="3">3 personas</option><option value="4">4 personas</option><option value="5">5 personas</option>
 </select></label>
 <p class="note">Incluite en el total y contá solo a quienes figuran en tu invitación.</p>
-<label>Nombres de quienes te acompañan <input name="companions" maxlength="350"></label>
+<div id="companion-names"></div>
 <label>¿Tenés alguna restricción alimentaria?
 <select id="dietary-choice" required>
 <option value="" disabled selected>Elegí una opción</option>
@@ -487,11 +487,10 @@ body{background:#e9ddcb}
 </select></label>
 <label for="rsvp-comments">Comentarios (opcional)</label>
 <textarea id="rsvp-comments" rows="3" maxlength="300"></textarea>
+</fieldset>
+<input type="hidden" name="companions" id="companion-list">
 <input type="hidden" name="notes" id="rsvp-notes">
 <input type="hidden" name="inv" id="invite-id">
-
-
-</fieldset>
 <button class="button" type="submit" id="send-rsvp" disabled>Enviar confirmación</button>
 <p class="note" id="rsvp-status">Vista previa. Pendiente de conectar con la planilla.</p>
 </form>
@@ -557,10 +556,33 @@ const responseEndpoint = 'https://script.google.com/macros/s/AKfycbyOJD0hViFaM1p
 const rsvpForm = document.getElementById('rsvp-form');
 const attendance = document.getElementById('attendance');
 const guestDetails = document.getElementById('guest-details');
+const guestCount = rsvpForm.elements.namedItem('count');
+const companionNames = document.getElementById('companion-names');
+const renderCompanionNames = () => {
+  const total = Number(guestCount.value) || 0;
+  const typed = [...companionNames.querySelectorAll('input')].map((input) => input.value);
+  companionNames.replaceChildren();
+  for (let person = 2; person <= total; person += 1) {
+    const label = document.createElement('label');
+    const input = document.createElement('input');
+    input.maxLength = 80;
+    input.required = true;
+    input.autocomplete = 'name';
+    input.value = typed[person - 2] || '';
+    input.setAttribute('aria-label', 'Nombre de la persona ' + person);
+    label.append('Persona ' + person + ' ', input);
+    companionNames.append(label);
+  }
+};
+guestCount.addEventListener('change', renderCompanionNames);
 attendance.addEventListener('change', () => {
   const attending = attendance.value === 'yes';
   guestDetails.hidden = !attending;
   guestDetails.disabled = !attending;
+  if (!attending) {
+    guestCount.value = '';
+    renderCompanionNames();
+  }
 });
 if (/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(responseEndpoint)) {
   rsvpForm.action = responseEndpoint;
@@ -698,6 +720,8 @@ if ('IntersectionObserver' in window && !reducedMotion.matches) {
 rsvpForm.addEventListener('submit', () => {
   const restriction = document.getElementById('dietary-choice').value;
   const comment = document.getElementById('rsvp-comments').value.trim();
+  const names = [...companionNames.querySelectorAll('input')].map((input) => input.value.trim()).filter(Boolean);
+  document.getElementById('companion-list').value = names.join(', ');
   document.getElementById('rsvp-notes').value = [restriction, comment && 'Comentario: ' + comment].filter(Boolean).join(' · ');
 });
 

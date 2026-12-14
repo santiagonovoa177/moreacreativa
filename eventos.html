@@ -92,7 +92,9 @@
       });
 
       const frame = document.getElementById("evento-frame");
-      frame.src = "invitacion.html" + location.search + location.hash;
+      const invitationQuery = new URLSearchParams(location.search);
+      invitationQuery.set("v", "14");
+      frame.src = "invitacion.html?" + invitationQuery.toString() + location.hash;
 
       function fitFrame() {
         const doc = frame.contentDocument;
