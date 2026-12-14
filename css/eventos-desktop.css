@@ -22,6 +22,49 @@
   outline-offset: 3px;
 }
 
+.opening-button:has(.custom-card) .envelope-art {
+  width: min(100%, 320px);
+  aspect-ratio: 9 / 16;
+  overflow: visible;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+
+.opening-button:has(.custom-card) .envelope-front,
+.opening-button:has(.custom-card) .envelope-flap,
+.opening-button:has(.custom-card) .envelope-seal {
+  display: none;
+}
+
+.invitation-opening .opening-button .custom-card {
+  --custom-card-art: url("../assets/invitation-card.webp");
+  position: relative;
+  inset: auto;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 9 / 16;
+  padding: 0;
+  display: block;
+  opacity: 1;
+  container-type: inline-size;
+  overflow: hidden;
+  background: #faf9f4 var(--custom-card-art) center / 100% 100% no-repeat;
+  border-color: #c8bfa6;
+  transform: none;
+  box-shadow: 0 18px 40px #493d2b22;
+}
+
+.invitation-opening .opening-button.opening .custom-card {
+  opacity: 1;
+  transform: none;
+}
+
+.invitation-opening .custom-card::after { display: none; }
+
+.custom-card .envelope-intro,
+.custom-card > b { display: none; }
+
 /* Desktop only. Phones keep the original card. */
 @media (min-width: 1100px) {
   body {

@@ -355,7 +355,7 @@ body{background:#e9ddcb}
   .invitation-opening,.invitation-opening .envelope-card,.invitation-opening .envelope-flap{transition:none}
 }
 </style>
-<link rel="stylesheet" href="css/eventos-desktop.css?v=11">
+<link rel="stylesheet" href="css/eventos-desktop.css?v=13">
 </head>
 <body>
 <section id="invitation-opening" class="invitation-opening" aria-labelledby="opening-title" hidden>
@@ -370,7 +370,7 @@ body{background:#e9ddcb}
   <span class="envelope-art" aria-hidden="true">
 
     <span class="envelope-front"></span><span class="envelope-flap"></span><span class="envelope-seal">DyF</span>
-    <span class="envelope-card">
+    <span class="envelope-card" id="envelope-card">
       <span class="envelope-intro">Nos casamos</span>
       <b>Dani <i>y</i> Fede</b>
       <span class="opening-seats" id="opening-seats" hidden></span>
@@ -488,6 +488,7 @@ body{background:#e9ddcb}
 <label for="rsvp-comments">Comentarios (opcional)</label>
 <textarea id="rsvp-comments" rows="3" maxlength="300"></textarea>
 <input type="hidden" name="notes" id="rsvp-notes">
+<input type="hidden" name="inv" id="invite-id">
 
 
 </fieldset>
@@ -552,7 +553,7 @@ function updateCountdown() {
 updateCountdown();
 setInterval(updateCountdown, 1000);
 
-const responseEndpoint = ''; // URL /exec de la aplicación web de Apps Script.
+const responseEndpoint = 'https://script.google.com/macros/s/AKfycbyOJD0hViFaM1pLh7DU3UKFvg1hsN18IhcGKXXBGM9msJ0pavknwlaNPzR6Amymej0kQA/exec';
 const rsvpForm = document.getElementById('rsvp-form');
 const attendance = document.getElementById('attendance');
 const guestDetails = document.getElementById('guest-details');
@@ -567,14 +568,27 @@ if (/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(responseEndp
   document.getElementById('rsvp-status').textContent = 'El resultado del envío se abre en otra pestaña.';
 }
 
-const requestedSeats = new URLSearchParams(location.search).get('lugares');
+const pageQuery = new URLSearchParams(location.search);
+const requestedSeats = pageQuery.get('lugares');
+const inviteCode = pageQuery.get('inv');
+if (/^[a-f0-9]{12}$/.test(inviteCode || '')) {
+  document.getElementById('invite-id').value = inviteCode;
+}
 const hasReservation = /^[1-5]$/.test(requestedSeats ?? '');
 if (hasReservation) {
   const limit = Number(requestedSeats);
-  const openingSeats = document.getElementById('opening-seats');
   const places = limit === 1 ? '1 lugar' : limit + ' lugares';
-  openingSeats.textContent = 'Guardamos ' + places + ' para vos';
-  openingSeats.hidden = false;
+  const sentence = 'Guardamos ' + places + ' para ti.';
+  const card = document.getElementById('envelope-card');
+  const openingSeats = document.getElementById('opening-seats');
+  card.classList.add('custom-card');
+  card.style.setProperty('--custom-card-art', 'url("../assets/invitation-card-' + limit + '.webp")');
+  card.setAttribute('role', 'img');
+  card.setAttribute('aria-label', 'Nos casamos. ' + sentence);
+  openingSeats.hidden = true;
+  const opener = document.getElementById('open-invitation');
+  opener.removeAttribute('aria-labelledby');
+  opener.setAttribute('aria-label', 'Abrir invitación. Nos casamos. ' + sentence);
   const reservation = document.getElementById('reserved-seats');
   reservation.textContent = 'Lugares reservados: ' + limit;
   reservation.hidden = false;

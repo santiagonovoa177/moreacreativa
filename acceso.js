@@ -150,7 +150,9 @@ if (typeof document !== "undefined") {
   const passwordField = document.getElementById("clave");
   const enterButton = document.getElementById("entrar");
   const notice = document.getElementById("gate-notice");
+  const SHEET_URL = "https://script.google.com/macros/s/AKfycbyOJD0hViFaM1pLh7DU3UKFvg1hsN18IhcGKXXBGM9msJ0pavknwlaNPzR6Amymej0kQA/exec";
   const seats = document.getElementById("seat-count");
+  const guestName = document.getElementById("guest-name");
   const inviteForm = document.getElementById("invite-form");
   const result = document.getElementById("invite-result");
   const linkField = document.getElementById("invite-link");
@@ -189,12 +191,44 @@ if (typeof document !== "undefined") {
     if (open) seats.focus();
   };
 
-  const guestLink = (count) => {
-    const url = new URL("eventos.html", window.location.href);
-    url.search = "";
-    url.hash = "";
+  const guestLink = (count, inviteId) => {
+    const url = new URL("https://moreacreativa.com/eventos.html");
     url.searchParams.set("lugares", String(count));
+    url.searchParams.set("inv", inviteId);
     return url.href;
+  };
+
+  const inviteId = () => {
+    const bytes = new Uint8Array(6);
+    crypto.getRandomValues(bytes);
+    return Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0")).join("");
+  };
+
+  const recordInvitation = (fields) => {
+    if (!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(SHEET_URL)) return false;
+    const frame = document.createElement("iframe");
+    frame.name = "sheet-log";
+    frame.hidden = true;
+    frame.setAttribute("aria-hidden", "true");
+    const form = document.createElement("form");
+    form.method = "POST";
+    form.action = SHEET_URL;
+    form.target = frame.name;
+    form.acceptCharset = "UTF-8";
+    for (const [key, value] of Object.entries(fields)) {
+      const input = document.createElement("input");
+      input.type = "hidden";
+      input.name = key;
+      input.value = value;
+      form.append(input);
+    }
+    document.body.append(frame, form);
+    form.submit();
+    window.setTimeout(() => {
+      form.remove();
+      frame.remove();
+    }, 4000);
+    return true;
   };
 
   const invitationMessage = (count, href) => {
@@ -266,20 +300,36 @@ if (typeof document !== "undefined") {
       showStudio(false);
       return;
     }
+    const name = guestName.value.trim();
     const count = Number(seats.value);
-    const href = guestLink(count);
+    if (!name || !/^[1-5]$/.test(String(count))) {
+      status.textContent = "Escribí el nombre y elegí los lugares.";
+      return;
+    }
+    const id = inviteId();
+    const href = guestLink(count, id);
     const message = invitationMessage(count, href);
+    const saved = recordInvitation({
+      accion: "alta",
+      nombre: name,
+      lugares: String(count),
+      enlace: href,
+      inv: id
+    });
     linkField.value = href;
     preview.href = href;
     whatsapp.href = "https://wa.me/?text=" + encodeURIComponent(message);
     result.hidden = false;
-    status.textContent = "Enlace listo para enviar.";
+    status.textContent = saved ? "Enlace listo y anotado en la hoja." : "Enlace listo para enviar.";
   });
 
-  seats.addEventListener("change", () => {
+  const clearInvite = () => {
     result.hidden = true;
     status.textContent = "";
-  });
+  };
+
+  seats.addEventListener("change", clearInvite);
+  guestName.addEventListener("input", clearInvite);
 
   document.getElementById("copy-link").addEventListener("click", async () => {
     const copied = await copyText(linkField.value, linkField);
